@@ -1,6 +1,6 @@
-{% import "macros/content.html" as content -%}
+{#- Components for the CV page (see "resume-page.html"). -#}
 
-{% macro heading(title) %}
+{% component resume.heading(title) %}
 <div class="mt-8">
     <span class="md:inline-block items-center w-3/12 md:mr-4">
         <hr class="border-4 text-secondary w-full" />
@@ -9,9 +9,9 @@
         <h2>{{ title }}</h2>
     </span>
 </div>
-{% endmacro %}
+{% endcomponent resume.heading %}
 
-{% macro station(title, company, description, time_span, document_title, document_file) %}
+{% component resume.station(title, company, description, time_span, document_title="", document_file="") %}
 <div class="flex mt-4">
     <span class="hidden md:inline-block w-3/12 items-start mr-4">{{ time_span }}</span>
     <span class="inline-block w-full md:w-8/12 mb-2">
@@ -21,7 +21,7 @@
         {% if document_file -%}
             <a href="/documents/{{ document_file }}" {% if document_title %}title="{{ document_title}}" {% endif %}
                 target="_blank">
-                {{ content::icon(id="pdf") }}
+                {{ <content.icon id="pdf" /> }}
             </a>
         {%- endif -%}
     </span>
@@ -30,7 +30,7 @@
 <div class="flex">
     <span class="hidden md:inline-block w-3/12 mr-4"></span>
     <span class="inline-block w-full md:w-8/12 leading-relaxed">
-        {% if description is iterable %}
+        {% if description is not string %}
             <ul>
                 {% for element in description %}
                     <li>{{ element | markdown(inline=true) | safe }}</li>
@@ -41,9 +41,9 @@
         {% endif %}
     </span>
 </div>
-{% endmacro %}
+{% endcomponent resume.station %}
 
-{% macro station_short(title, company, time_span, document_title, document_file) %}
+{% component resume.station_short(title, company, time_span, document_title="", document_file="") %}
 <div class="flex mt-4">
     <span class="hidden md:inline-block w-3/12 items-start mr-4">{{ time_span }}</span>
     <span class="inline-block w-full md:w-8/12 mb-2">
@@ -53,9 +53,9 @@
         {% if document_file -%}
             <a href="/documents/{{ document_file }}" {% if document_title %}title="{{ document_title}}" {% endif %}
                 target="_blank">
-                {{ content::icon(id="pdf") }}
+                {{ <content.icon id="pdf" /> }}
             </a>
         {%- endif -%}
     </span>
 </div>
-{% endmacro %}
+{% endcomponent resume.station_short %}

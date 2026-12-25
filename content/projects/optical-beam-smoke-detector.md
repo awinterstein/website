@@ -29,4 +29,4 @@ In an interdisciplinary team of firmware, electronics and mechanics developers, 
 
 The firmware was developed for an *Arm Cortex M4* controller in *C++* with *FreeRTOS* as the real-time operating system. Especially the measurement part of the firmware had to fulfill **real-time requirements**. The smoke level calculation had to apply various compensations to the measured signal, to account for signal variations due to the large supported temperature range or the increasing device soiling during the detector lifetime.
 
-<a href="/documents/projektreferenz-hekatron.pdf" target="_blank">View Reference (German){{ icon(type="pdf") }}</a>
+<a href="/documents/projektreferenz-hekatron.pdf" target="_blank">View Reference (German){{ <icon type="pdf" /> }}</a>

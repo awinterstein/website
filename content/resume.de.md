@@ -3,7 +3,7 @@ title = "Lebenslauf"
 template = "resume-page.html"
 +++
 
-{{ icon(type="pdf", title="") }}*Es gibt auch ein <a href="/documents/cv-adrian-winterstein-de.pdf" target="_blank">PDF-Dokument meines Lebenslaufs</a>.*
+{{ <icon type="pdf" /> }}*Es gibt auch ein <a href="/documents/cv-adrian-winterstein-de.pdf" target="_blank">PDF-Dokument meines Lebenslaufs</a>.*
 
 <img class="rounded-full h-40 w-40 md:float-right md:ml-8 md:mr-8" src="/adrian.png" />
 

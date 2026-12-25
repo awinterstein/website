@@ -29,4 +29,4 @@ In einem interdisziplinären Team aus Firmware-, Elektronik- und Mechanikentwick
 
 Die Firmware wurde für einen *Arm Cortex* Controller in *C++* mit *FreeRTOS* als Echtzeitbetriebssystem entwickelt. Insbesondere der Messteil der Firmware musste **Echtzeitanforderungen** erfüllen. Die Rauchpegelberechnung musste verschiedene Kompensationen auf das gemessene Signal anwenden, um Signalschwankungen aufgrund des großen unterstützten Temperaturbereichs und der zunehmenden Geräteverschmutzung während der Lebensdauer des Melders zu berücksichtigen.
 
-<a href="/documents/projektreferenz-hekatron.pdf" target="_blank">Projektreferenz anzeigen{{ icon(type="pdf") }}</a>
+<a href="/documents/projektreferenz-hekatron.pdf" target="_blank">Projektreferenz anzeigen{{ <icon type="pdf" /> }}</a>

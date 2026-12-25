@@ -40,6 +40,9 @@ title = "Adrian Winterstein"
 
 build_search_index = true
 
+# The search settings are not inherited from the default language
+search = { index_format = "elasticlunr_json" }
+
 taxonomies = [
     { name = "projects", paginate_by = 5, feed = false },
     { name = "skills", paginate_by = 5, feed = false },
@@ -51,10 +54,13 @@ comment_mastodon_link_text = "Antworte auf diesen Post auf Mastodon."
 comment_mastodon_link_title = "Da Mastodon dezentral organisiert ist, kann ein bestehendes Konto von einem anderen Mastodon-Server oder einer anderen kompatiblen Plattform verwendet werden."
 
 [markdown]
-highlight_code = true
-highlight_theme = "css"
-
 render_emoji = true
+
+[markdown.highlighting]
+# Needed for the code blocks to use the colors of the selected color scheme
+style = "class"
+theme = "project-portfolio"
+extra_themes = ["themes/project-portfolio/syntax-theme.json"]
 
 [extra]
 # Put all your custom variables here

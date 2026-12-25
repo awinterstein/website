@@ -98,10 +98,10 @@ def get_display_name_without_emojis(comment):
 
 def create_markdown_entry(comment, locale):
     """
-    Returns the string for the macro instance of the comment.
+    Returns the string for the component instance of the comment.
 
-    The macro is defined in templates/shortcodes/comment.html. For now, only
-    the date and time are translated according to the given locale.
+    The component is defined in templates/components/markdown.html. For now,
+    only the date and time are translated according to the given locale.
     """
     connecting_word = {'en': 'at', 'de': 'um'}
 
@@ -109,9 +109,9 @@ def create_markdown_entry(comment, locale):
     datetime = datetime_parser.parse(comment['created_at'])
     date = format_date(datetime, format='long', locale=locale)
     time = format_time(datetime, 'H:mm', locale=locale)
-    return f'{{% comment(user_url="{comment['account']['url']}", comment_url="{comment['url']}", fullname="{get_display_name_without_emojis(comment)}", ' \
-        f'datetime="{date} {connecting_word[locale]} {time}", avatar="{comment['account']['avatar_static']}", favorites={int(comment['favourites_count'])}, level={level}) %}}' \
-        f'{comment['content']}{{% end %}}'
+    return f'{{% <comment user_url="{comment['account']['url']}" comment_url="{comment['url']}" fullname="{get_display_name_without_emojis(comment)}" ' \
+        f'datetime="{date} {connecting_word[locale]} {time}" avatar="{comment['account']['avatar_static']}" favorites={{{int(comment['favourites_count'])}}} level={{{level}}}> %}}' \
+        f'{comment['content']}{{% </comment> %}}'
 
 
 if __name__ == "__main__":

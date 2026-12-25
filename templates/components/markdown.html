@@ -1,0 +1,42 @@
+{#-
+    Components for the markdown files of this website.
+
+    Their output must not contain any empty lines. Otherwise, the markdown parser would not handle it as one HTML block.
+-#}
+
+{#- Shows a comment from Mastodon. The instances of this component are created by 'retrieve-comments.py'. -#}
+{% component comment(user_url, comment_url, fullname, datetime, avatar, favorites=0, level=1) -%}
+<div class="comment flex mt-2 mb-4 {% if level > 1 %}ml-8{% endif %}">
+    <a href="{{ user_url }}" target="_blank" rel="external nofollow"><img src="{{ avatar }}" class="h-12 w-12 object-cover rounded-full mr-2"></a>
+    <div>
+        <div>
+            <a href="{{ user_url }}" target="_blank" rel="external nofollow" class="mr-12 no-underline hover:underline">{{ fullname }}</a>
+        </div>
+        <a href="{{ comment_url }}" target="_blank" rel="external nofollow" class="text-sm no-underline hover:underline">{{ datetime }}</a>
+        <div class="mt-2">
+            {{ body | trim | safe }}
+        </div>
+        {%- if favorites > 0 %}
+        <a href="{{ comment_url }}/favourites" target="_blank" class="no-underline hover:underline"><div class="text-sm">{{ <content.icon id="heart" /> }}{{ favorites }}</div></a>
+        {%- endif %}
+    </div>
+</div>
+{%- endcomponent comment %}
+
+{#- Shows a card with one of the topics on the index page. -#}
+{% component expertise_card(title, icon, lang, link="") -%}
+<div class="flex sm:gap-4 gap-1">
+    <div>
+        {{ <content.icon id={icon} class="h-8 w-8" /> }}
+    </div>
+    <div class="flex flex-col gap-2">
+        <h3 class="text-xl font-semibold">{{ title }}</h3>
+        <p>
+            <span class="block mb-2">{{ body | trim | safe }}</span>
+            {%- if link %}
+            <a href="{{ link }}">{% if lang == "de" %}Projekte ansehen{% else %}View Projects{% endif %}{{ <content.icon id="arrow_right" class="ml-2 h-5 w-5" /> }}</a>
+            {%- endif %}
+        </p>
+    </div>
+</div>
+{%- endcomponent expertise_card %}

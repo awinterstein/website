@@ -15,3 +15,6 @@ RewriteRule ^research/(.*)$ /projects/$1 [R=301,L]
 RewriteRule ^software-development-embedded/(.*)$ /projects/$1 [R=301,L]
 RewriteRule ^software-development-gui/(.*)$ /projects/$1 [R=301,L]
 RewriteRule ^system-testing/(.*)$ /projects/$1 [R=301,L]
+
+# Forward the previous overview pages of the projects section, as only the page of the taxonomy exists now.
+RewriteRule ^((de/)?projects)/page/[0-9]+/?$ /$1/ [R=301,L]

@@ -226,7 +226,7 @@ Implementing an error category, would lead to the introduction of dynamic memory
 
 All of those classes are quite small and simple, as you could check out in the [STL implementation from the LLVM project](https://github.com/llvm/llvm-project/tree/main/libcxx/include/__system_error), for example. Let's see what we need to implement for a `system_error` without dynamic memory.
 
-{% badge_info(icon=true) %}The source code of a full implementation can be found in my <a href="https://codeberg.org/winterstein/zephyr-example/src/branch/main/application/src/util">Zephyr example repository</a>.{% end %}<br>
+{% <badge_info icon={true}> %}The source code of a full implementation can be found in my <a href="https://codeberg.org/winterstein/zephyr-example/src/branch/main/application/src/util">Zephyr example repository</a>.{% </badge_info> %}<br>
 
 We need a slightly different interface for the `error_category` class compared to the version from the <abbr title="Standard Template Library">STL</abbr> to avoid dynamic memory. Its interface would look like this then:
 
@@ -360,4 +360,4 @@ const error_category &system_category() noexcept
 
 After doing the necessary implementations for the `error_category`, `error_code` and optionally the `error_condition`, the error handling can be used without dynamic memory.
 
-{% badge_info(icon=true) %}Instead of doing your own implementation, feel free to check out what I already implemented in my <a href="https://codeberg.org/winterstein/zephyr-example/src/branch/main/application/src/util">Zephyr example repository</a>.{% end %}<br>
+{% <badge_info icon={true}> %}Instead of doing your own implementation, feel free to check out what I already implemented in my <a href="https://codeberg.org/winterstein/zephyr-example/src/branch/main/application/src/util">Zephyr example repository</a>.{% </badge_info> %}<br>

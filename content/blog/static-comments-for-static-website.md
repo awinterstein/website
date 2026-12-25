@@ -23,8 +23,8 @@ The content of the static website is provided in Markdown files, which means tha
 
 As long as the comments file has the same filename as the Markdown file of the blog post, the comments can be included for the blog post, by adding the following to the blog page template:
 
-```jinja2
-{#- Show comments and link to Mastodon post, if the comments variables are set for the page. -#}
+```jinja
+{% raw %}{#- Show comments and link to Mastodon post, if the comments variables are set for the page. -#}
 {%- if page.extra.comments.host and page.extra.comments.username and page.extra.comments.id -%}
 
   {#- Generate comment filename from current filename (same name different path) and load its content. -#}
@@ -40,13 +40,13 @@ As long as the comments file has the same filename as the Markdown file of the b
   {#- Show link to the corresponding Mastodon post. -#}
   <a href="https://{{ page.extra.comments.host }}/@{{ page.extra.comments.username }}/{{ page.extra.comments.id }}" target="_blank">Comment on Mastodon</a>
 
-{%- endif -%}
+{%- endif -%}{% endraw %}
 ```
 
 For the comments itself, I added a [shortcode](https://www.getzola.org/documentation/content/shortcodes/), so that the presentation is separated from the content:
 
 ```html
-<div class="comment flex mt-2 mb-4 {% if level > 1 %}ml-8{%endif %}">
+{% raw %}<div class="comment flex mt-2 mb-4 {% if level > 1 %}ml-8{%endif %}">
     <a href="{{ user_url }}" target="_blank" rel="external nofollow"><img src="{{ avatar }}" class="h-12 w-12 object-cover rounded-full mr-2"></a>
     <div>
         <div>
@@ -60,32 +60,33 @@ For the comments itself, I added a [shortcode](https://www.getzola.org/documenta
         <a href="{{ comment_url }}/favourites" target="_blank"><div class="text-sm">{{ content::icon(id="heart") }}{{ favorites }}</div>
         {% endif %}
     </div>
-</div>
+</div>{% endraw %}
 ```
 
 The shortcode can be instantiated like this in the comments Markdown file:
 
 ```jinja
-{%/* comment(user_url="https://mastodon.social/@awinterstein",
+{% raw %}{% comment(user_url="https://mastodon.social/@awinterstein",
     comment_url="https://mastodon.social/@awinterstein/114081720861078028",
     fullname="Adrian Winterstein",
     datetime="February 28, 2025 at 13:21",
     avatar="https://files.mastodon.social/accounts/avatars/113/945/630/736/175/025/original/08b18b1267a1fe54.jpg",
-    favorites=1, level=1) */%}
+    favorites=1, level=1) %}
 This comment is just a test to show the Mastodon responses feature in my blog.
-{%/* end */%}
+{% end %}{% endraw %}
 ```
 
 Which would lead to the following rendering:
 
-{% comment(user_url="https://mastodon.social/@awinterstein",
-   comment_url="https://mastodon.social/@awinterstein/114081720861078028",
-   fullname="Adrian Winterstein",
-   datetime="February 28, 2025 at 13:21",
-   avatar="https://files.mastodon.social/accounts/avatars/113/945/630/736/175/025/original/08b18b1267a1fe54.jpg",
-   favorites=1, level=1) %}
+{% <comment user_url="https://mastodon.social/@awinterstein"
+   comment_url="https://mastodon.social/@awinterstein/114081720861078028"
+   fullname="Adrian Winterstein"
+   datetime="February 28, 2025 at 13:21"
+   avatar="https://files.mastodon.social/accounts/avatars/113/945/630/736/175/025/original/08b18b1267a1fe54.jpg"
+   favorites={1}
+   level={1}> %}
 <p>This comment is just a test to show the Mastodon responses feature in my blog.</p>
-{% end %}
+{% </comment> %}
 
 With the templates and comment files being prepared, it was then possible to create a script to retrieve the comments from Mastodon and fill them into the comments files.
 
@@ -94,7 +95,7 @@ With the templates and comment files being prepared, it was then possible to cre
 As described by Carl Schwan, there is a simple API available on Mastodon, to retrieve all replies to a given post. I created a small Python script that iterates through all blog entries, retrieves the Mastodon post IDs from the entries and checks the Mastodon API for the responses to this post.
 
 ```python
-#!/usr/bin/env python3
+{% raw %}#!/usr/bin/env python3
 
 from glob import glob
 from urllib.request import urlopen
@@ -250,7 +251,7 @@ if __name__ == "__main__":
                 with open(f'{BLOG_COMMENTS_PATH}/{file_with_language}', "w") as f:
                     f.write(HEADER)
                     for comment in (response['descendants']):
-                        f.write(create_markdown_entry(comment, locale=language))
+                        f.write(create_markdown_entry(comment, locale=language)){% endraw %}
 ```
 
 In addition to retrieving the responses, this script also provides the functionality to create the empty comment files for each blog entry. This is needed, because the used static site generator Zola does not support checking file existence before including a file. Hence, the comment files that are included as described before, all need to exist when building the site.
@@ -260,7 +261,7 @@ In addition to retrieving the responses, this script also provides the functiona
 I didn't want to run the script manually, hence I added a Github workflow to regularly retrieve the responses from Mastodon and notify me by creating a pull-request as soon as there are any new, changed or deleted comments. The workflow calls the `retrieve-comments.py` script and, if there are any changes in the files afterwards, it creates a new branch and a pull-request with those changes.
 
 ```yaml
-name: Add Comments
+{% raw %}name: Add Comments
 
 on:
   schedule:
@@ -300,7 +301,7 @@ jobs:
             fi
           fi
         env:
-          GH_TOKEN: ${{ secrets.ACTIONS_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.ACTIONS_ACCESS_TOKEN }}{% endraw %}
 ```
 
 Running the workflow once a day should keep the load on the Mastodon server low, while still being frequent enough for a small blog, where I do not expect a lot of comments.
