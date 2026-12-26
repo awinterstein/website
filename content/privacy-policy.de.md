@@ -9,10 +9,10 @@ Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren 
 Die verantwortliche Stelle für die Datenverarbeitung auf dieser Webseite ist:
 
 Adrian Carvalho Winterstein\
-Niederwiesenstraße 6\
-64331 Weiterstadt
+Von-Elm-Weg 13\
+22111 Hamburg
 
-Telefon: [+49 6150 1833121](tel:+4961501833121)\
+Telefon: [+49 40 33463499](tel:+494033463499)\
 E-Mail: [mail@int.winterstein.biz](mailto:mail@int.winterstein.biz)
 
 ## Hosting

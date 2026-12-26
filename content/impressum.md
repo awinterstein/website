@@ -3,13 +3,13 @@ title = "Impressum - Legal Notice"
 +++
 
 Adrian Carvalho Winterstein\
-Niederwiesenstraße 6\
-64331 Weiterstadt\
+Von-Elm-Weg 13\
+22111 Hamburg\
 Germany
 
 ## Contact
 
-{{ <icon type="phone" /> }} [+49 6150 1833121](tel:+4961501833121)\
+{{ <icon type="phone" /> }} [+49 40 33463499](tel:+494033463499)\
 {{ <icon type="email" /> }} [mail@int.winterstein.biz](mailto:mail@int.winterstein.biz)
 
 {{ <icon type="key" /> }} [public-key.txt](/public-key.txt)\
