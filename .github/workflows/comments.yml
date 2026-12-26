@@ -40,4 +40,4 @@ jobs:
             fi
           fi
         env:
-          GH_TOKEN: ${{ secrets.ACTIONS_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.ACTIONS_PULL_REQUESTS_COMMENTS_TOKEN }}
