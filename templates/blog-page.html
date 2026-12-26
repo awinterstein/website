@@ -22,7 +22,7 @@
 {#- Show link to the corresponding Mastodon post. -#}
 <div class="flex flex-col  items-center mt-2">
 <a href="https://{{ page.extra.comments.host }}/@{{ page.extra.comments.username }}/{{ page.extra.comments.id }}"
-    title="{{ trans(key='comment_mastodon_link_title', lang=lang) }}" target="_blank" class="italic">{{ <content.icon id="mastodon" ctx={ctx} /> }}{{ trans(key='comment_mastodon_link_text', lang=lang) }}</a>
+    title="{{ trans(key='comment_mastodon_link_title', lang=lang) }}" target="_blank" class="link italic">{{ <content.icon id="mastodon" ctx={ctx} /> }}{{ trans(key='comment_mastodon_link_text', lang=lang) }}</a>
 </div>
 {%- endif -%}
 {% endblock %}

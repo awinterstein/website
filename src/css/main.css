@@ -1,0 +1,23 @@
+/* The styles of the theme, but only with the color schemes winterstein-light and winterstein-dark. */
+@import "/usr/local/lib/node_modules/tailwindcss";
+
+@plugin "/usr/local/lib/node_modules/daisyui" {
+    themes: false;
+}
+
+@import "../../themes/project-portfolio/src/css/winterstein-themes.css";
+@import "../../themes/project-portfolio/src/css/fonts.css";
+@import "../../themes/project-portfolio/src/css/styles.css";
+@import "../../themes/project-portfolio/src/css/syntax-highlight.css";
+
+/* The mentions and hashtags in the comments have classes from Mastodon. They should look like all other links nevertheless. */
+.comment .mention {
+    color: var(--ws-subheading, var(--color-base-content));
+    text-decoration-color: var(--ws-link-accent, currentColor);
+    text-underline-offset: 3px;
+
+    &:hover {
+        color: var(--ws-link-accent, currentColor);
+        text-decoration-thickness: 3px;
+    }
+}

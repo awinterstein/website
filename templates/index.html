@@ -3,7 +3,7 @@
 {% block content %}
 
 <div class="flex items-center flex-col mt-16">
-    <h1>{{ section.title }}</h1>
+    <h1 class="text-center">{{ section.title }}</h1>
     {% if config.extra.index.slogan %}
     <p class="mb-6 text-center text-lg italic">{{ config.extra.index.slogan | safe }}</p>
     {% endif %}
@@ -19,11 +19,12 @@
     <!-- My Focus / Expertise -->
     <div class="flex gap-x-8 mt-8 p-4 justify-center">
         {% set expertise = get_page(path="expertise.md", lang=lang) %}
-        <div
-            class="flex flex-col w-full border border-2 border-base-300 rounded-xl p-5 shadow-2xl bg-base-200">
-            <h2>{{ expertise.title }}</h2>
-            <div class="w-full grid md:grid-cols-2 grid-cols-1 gap-4 mt-8">
-                {{ expertise.content | safe }}
+        <div class="card card-border bg-base-200 border-base-300 shadow-lg w-full">
+            <div class="card-body text-base">
+                <h2 class="pt-0">{{ expertise.title }}</h2>
+                <div class="w-full grid md:grid-cols-2 grid-cols-1 gap-6">
+                    {{ expertise.content | safe }}
+                </div>
             </div>
         </div>
     </div>

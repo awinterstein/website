@@ -11,7 +11,7 @@ docker build -t develop-zola-tailwindcss --target zola "${SOURCE_DIR}/themes/pro
 
 # update the CSS file using tailwindcss
 docker run --rm -v ${SOURCE_DIR}:/source:Z -w /source develop-zola-tailwindcss \
-    tailwindcss -i themes/project-portfolio/src/css/main.css -o static/css/main.css --minify || exit 3
+    tailwindcss -i src/css/main.css -o static/css/main.css --minify || exit 3
 
 # build the website via zola
 if command -v zola >/dev/null 2>&1; then
