@@ -17,8 +17,8 @@ E-Mail: [mail@int.winterstein.biz](mailto:mail@int.winterstein.biz)
 
 ## Hosting
 
-Die Inhalte dieser Webseite sind bei manitu GmbH, Welvertstraße 2, 66606 St. Wendel (nachfolgend Manitu) gehostet. Details entnehmen Sie der [Datenschutzerklärung von Manitu](https://www.manitu.de/datenschutz/).
-Die Verwendung von Manitu erfolgt auf Grundlage von Art. 6(1f) DSGVO. Ich habe ein berechtigtes Interesse an einer möglichst zuverlässigen Darstellung meiner Webseite.
+Die Inhalte dieser Webseite sind bei ALL-INKL.COM - Neue Medien Münnich, Inh. René Münnich, Hauptstraße 68, 02742 Friedersdorf (nachfolgend All-Inkl) gehostet. Details entnehmen Sie der [Datenschutzerklärung von All-Inkl](https://all-inkl.com/datenschutzinformationen/).
+Die Verwendung von All-Inkl erfolgt auf Grundlage von Art. 6(1f) DSGVO. Ich habe ein berechtigtes Interesse an einer möglichst zuverlässigen Darstellung meiner Webseite.
 
 Ich habe einen Vertrag über Auftragsverarbeitung (AVV) zur Nutzung des oben genannten Dienstes geschlossen. Hierbei handelt es sich um einen datenschutzrechtlich vorgeschriebenen Vertrag, der gewährleistet, dass dieser die personenbezogenen Daten meiner Webseitebesucher nur nach meinen Weisungen und unter Einhaltung der DSGVO verarbeitet.
 
@@ -47,4 +47,4 @@ Ich habe Matomo so konfiguriert, dass es keine Cookies in Ihrem Browser speicher
 
 ### Hosting der Analyse-Tools
 
-Genauso wie die Webseite ist Matomo bei Manitu gehostet (siehe auch Abschnitt [Hosting](#hosting)), sodass alle Analysedaten bei mir verbleiben und nicht weitergegeben werden.
+Genauso wie die Webseite ist Matomo bei All-Inkl gehostet (siehe auch Abschnitt [Hosting](#hosting)), sodass alle Analysedaten bei mir verbleiben und nicht weitergegeben werden.
