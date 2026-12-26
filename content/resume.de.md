@@ -9,4 +9,4 @@ template = "resume-page.html"
 
 Nach Abschluss meines Masterstudiums der Informatik an der Hochschule Darmstadt, habe ich knapp 9 Jahre für den Innovationsdienstleister [Zühlke Engineering](https://www.zuehlke.com) gearbeitet und dabei über 10 Kundenprojekte hauptsächlich im Bereich der Embedded Software erfolgreich durchgeführt.
 
-Seit 2023 führe ich meine Projektarbeit freiberuflich weiter und habe das erste Projekt für [Hekatron Brandschutz](https://www.hekatron-brandschutz.de) bereits erfolgreich abgeschlossen.
+Seit 2023 führe ich meine Projektarbeit freiberuflich weiter und habe Projekte für Kunden aus unterschiedlichen Branchen erfolgreich abgeschlossen.

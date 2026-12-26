@@ -95,10 +95,13 @@ company = "Freiberuflich"
 locations = ["São Paulo", "Hamburg"]
 from = 2023-06-01
 description_main = [
-    "Selbständige Projektarbeit mit Fokus auf **Embedded-Software-Architektur** und auf Software-Entwicklung mit *C++*",
+    "Selbständige Projektarbeit für verschiedene Kunden mit Fokus auf **Software-Architektur** und auf Software-Entwicklung mit *C++*",
     "**Beratung** in den Bereichen Continuous Integration (*CI*) & Testing sowie interdiszipinäre Zusammenarbeit",
 ]
-projects = ["../content/projects/optical-beam-smoke-detector.de.md"]
+projects = [
+    "../content/projects/liquid-handling-architecture.de.md",
+    "../content/projects/optical-beam-smoke-detector.de.md",
+]
 document_title = "Projektreferenz"
 document_file = "projektreferenz-hekatron.pdf"
 

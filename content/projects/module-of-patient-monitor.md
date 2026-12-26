@@ -19,7 +19,7 @@ responsibilities = [
 
 [taxonomies]
 projects=["Architecture & Technical Lead"]
-skills=["Architecture", "Tech Lead", "C++", "Firmware",  "CI / CD", "Arm Cortex", "FreeRTOS", "CMake", "Python", "Firmware Update", "Azure DevOps", "Polarion", "Google Test", "Pytest", "Qt", "Ansible", "Scrum", "Git"]
+skills=["Architecture", "Tech Lead", "C++", "Firmware",  "CI / CD", "Arm Cortex", "FreeRTOS", "CMake", "Python", "Firmware Update", "Azure DevOps", "Polarion", "Google Test", "Pytest", "Qt", "Ansible", "Scrum", "Git", "V-model"]
 +++
 
 The client needed a new connection module to connect additional sensors via *USB* to their existing hardware, which was only able to provide an *UART* interface. The module was supposed to provide the sensor data and allow for sensor configuration via a well-defined and structured protocol. This protocol was also to be defined and developed in the project.

@@ -99,10 +99,13 @@ company = "Self-employed"
 locations = ["São Paulo", "Hamburg"]
 from = 2023-06-01
 description_main = [
-    "Independent project work focussing on **embedded software architecture** and software development with *C++*",
+    "Independent project work for various clients with a focus on **software architecture** and software development with *C++*",
     "**Consulting** in the areas of continuous integration (*CI*) & testing as well as interdisciplinary collaboration",
 ]
-projects = ["../content/projects/optical-beam-smoke-detector.md"]
+projects = [
+    "../content/projects/liquid-handling-architecture.md",
+    "../content/projects/optical-beam-smoke-detector.md",
+]
 document_title = "Project Reference (German)"
 document_file = "projektreferenz-hekatron.pdf"
 
